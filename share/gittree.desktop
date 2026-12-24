@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Gittree
+GenericName=Git commit tree
+GenericName[da]=Git-commit-træ
+Comment=See the commits of a Git repository as a tree, branch by branch
+Comment[da]=Se et Git-arkivs commits som et træ, gren for gren
+Exec=gittree %f
+Icon=gittree
+Terminal=false
+Categories=Development;RevisionControl;
+Keywords=git;log;commit;branch;graph;tree;history;
+StartupWMClass=gittree

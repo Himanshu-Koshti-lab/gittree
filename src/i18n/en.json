@@ -1,0 +1,50 @@
+{
+  "%1 is not in a Git repository": "%1 is not in a Git repository",
+  "%Ln files changed": {
+    "one": "%Ln file changed",
+    "other": "%Ln files changed"
+  },
+  "%Ln parents": {
+    "one": "%Ln parent",
+    "other": "%Ln parents"
+  },
+  "A page up or down": "A page up or down",
+  "All branches": "All branches",
+  "Branches": "Branches",
+  "Browse…": "Browse…",
+  "Cancel": "Cancel",
+  "Close": "Close",
+  "Close the commit": "Close the commit",
+  "Commit ID": "Commit ID",
+  "Copied": "Copied",
+  "Copy ID": "Copy ID",
+  "Copy the commit ID": "Copy the commit ID",
+  "Could not listen for the portal file picker response.": "Could not listen for the portal file picker response.",
+  "First or last commit": "First or last commit",
+  "Git isn't installed.": "Git isn't installed.",
+  "Git says: %1": "Git says: %1",
+  "Looking for repositories…": "Looking for repositories…",
+  "Name, or a path": "Name, or a path",
+  "No commits yet": "No commits yet",
+  "No repository found. Type its path, or browse to it.": "No repository found. Type its path, or browse to it.",
+  "On remotes": "On remotes",
+  "Open": "Open",
+  "Open a repository to see its commits": "Open a repository to see its commits",
+  "Open another repository": "Open another repository",
+  "Open repository": "Open repository",
+  "Previous or next branch": "Previous or next branch",
+  "Previous or next commit": "Previous or next commit",
+  "Quit": "Quit",
+  "Reading the commits…": "Reading the commits…",
+  "Show all branches": "Show all branches",
+  "Show older commits": "Show older commits",
+  "Show or hide the shortcuts": "Show or hide the shortcuts",
+  "The XDG desktop portal file chooser is not available.": "The XDG desktop portal file chooser is not available.",
+  "The portal file picker failed: %1": "The portal file picker failed: %1",
+  "There is no folder %1": "There is no folder %1",
+  "and %Ln more": {
+    "one": "and %Ln more",
+    "other": "and %Ln more"
+  },
+  "binary": "binary"
+}

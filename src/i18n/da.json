@@ -1,0 +1,50 @@
+{
+  "%1 is not in a Git repository": "%1 ligger ikke i et Git-arkiv",
+  "%Ln files changed": {
+    "one": "%Ln fil ændret",
+    "other": "%Ln filer ændret"
+  },
+  "%Ln parents": {
+    "one": "%Ln forælder",
+    "other": "%Ln forældre"
+  },
+  "A page up or down": "En side op eller ned",
+  "All branches": "Alle grene",
+  "Branches": "Grene",
+  "Browse…": "Gennemse…",
+  "Cancel": "Annuller",
+  "Close": "Luk",
+  "Close the commit": "Luk commit'et",
+  "Commit ID": "Commit-id",
+  "Copied": "Kopieret",
+  "Copy ID": "Kopiér id",
+  "Copy the commit ID": "Kopiér commit-id'et",
+  "Could not listen for the portal file picker response.": "Kunne ikke lytte efter svaret fra portalens filvælger.",
+  "First or last commit": "Første eller sidste commit",
+  "Git isn't installed.": "Git er ikke installeret.",
+  "Git says: %1": "Git siger: %1",
+  "Looking for repositories…": "Leder efter arkiver…",
+  "Name, or a path": "Navn eller sti",
+  "No commits yet": "Ingen commits endnu",
+  "No repository found. Type its path, or browse to it.": "Intet arkiv fundet. Skriv stien, eller find det i mapperne.",
+  "On remotes": "På fjernarkiver",
+  "Open": "Åbn",
+  "Open a repository to see its commits": "Åbn et arkiv for at se dets commits",
+  "Open another repository": "Åbn et andet arkiv",
+  "Open repository": "Åbn arkiv",
+  "Previous or next branch": "Forrige eller næste gren",
+  "Previous or next commit": "Forrige eller næste commit",
+  "Quit": "Afslut",
+  "Reading the commits…": "Læser commits…",
+  "Show all branches": "Vis alle grene",
+  "Show older commits": "Vis ældre commits",
+  "Show or hide the shortcuts": "Vis eller skjul genvejene",
+  "The XDG desktop portal file chooser is not available.": "Skrivebordsportalens filvælger er ikke tilgængelig.",
+  "The portal file picker failed: %1": "Portalens filvælger fejlede: %1",
+  "There is no folder %1": "Mappen %1 findes ikke",
+  "and %Ln more": {
+    "one": "og %Ln mere",
+    "other": "og %Ln flere"
+  },
+  "binary": "binær"
+}

@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="ActionButton.qml">ActionButton.qml</file>
+        <file alias="BranchList.qml">BranchList.qml</file>
+        <file alias="CommitList.qml">CommitList.qml</file>
+        <file alias="DetailsPanel.qml">DetailsPanel.qml</file>
+        <file alias="PlainLabel.qml">PlainLabel.qml</file>
+        <file alias="RefTag.qml">RefTag.qml</file>
+        <file alias="RepositoryDialog.qml">RepositoryDialog.qml</file>
+        <file alias="gittree.svg">../share/gittree.svg</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+    </qresource>
+</RCC>
