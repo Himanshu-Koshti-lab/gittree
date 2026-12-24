@@ -270,19 +270,18 @@ void Backend::finish(const QList<Commit> &commits, const QList<Ref> &refs, const
     m_commits.set(commits.mid(0, m_limit), refs, head);
     clearError();
     setLoading(false);
-    // The selected one may be gone, or have a new branch on it.
-    if (!m_selected.isEmpty()) {
-        const QString selected = m_selected;
-        const QVariantMap before = m_details;
-        select({});
-        select(selected);
-        if (before.value("ready").toBool() && !m_selected.isEmpty()) {
-            // What a commit changed never does, so there's no need to read it again.
-            m_settled.stop();
-            for (const char *key : {"message", "files", "fileCount", "added", "removed", "ready"})
-                m_details.insert(key, before.value(key));
+    // The selected one may be gone, or have a new branch on it. What it
+    // changed stays as it is, so that isn't read again, and nothing is said
+    // when all is the same: someone may be halfway down its files.
+    if (const Commit *commit = m_commits.commit(m_selected)) {
+        QVariantMap details = m_details;
+        details.insert(describe(*commit));
+        if (details != m_details) {
+            m_details = details;
             emit detailsChanged();
         }
+    } else {
+        select({});
     }
     emit loaded();
 }
@@ -321,24 +320,29 @@ void Backend::select(const QString &hash) {
     m_details.clear();
     m_settled.stop();
     if (commit) {
-        QVariantList parents;
-        for (const QString &parent : commit->parents) {
-            const Commit *known = m_commits.commit(parent);
-            parents << QVariantMap{{"hash", parent}, {"subject", known ? known->subject : QString()},
-                                   {"known", known != nullptr}};
-        }
-        m_details = {{"hash", hash},
-                     {"subject", commit->subject},
-                     {"author", commit->author},
-                     {"email", commit->email},
-                     {"time", commit->time * 1000.0},
-                     {"parents", parents},
-                     {"refs", m_commits.refs(hash)},
-                     {"ready", false}};
+        m_details = describe(*commit);
+        m_details.insert("ready", false);
         m_settled.start();
     }
     emit selectedChanged();
     emit detailsChanged();
+}
+
+// What is known of a commit without asking git again.
+QVariantMap Backend::describe(const Commit &commit) const {
+    QVariantList parents;
+    for (const QString &parent : commit.parents) {
+        const Commit *known = m_commits.commit(parent);
+        parents << QVariantMap{{"hash", parent}, {"subject", known ? known->subject : QString()},
+                               {"known", known != nullptr}};
+    }
+    return {{"hash", commit.hash},
+            {"subject", commit.subject},
+            {"author", commit.author},
+            {"email", commit.email},
+            {"time", commit.time * 1000.0},
+            {"parents", parents},
+            {"refs", m_commits.refs(commit.hash)}};
 }
 
 void Backend::readChanges() {

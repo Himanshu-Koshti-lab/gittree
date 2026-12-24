@@ -89,6 +89,7 @@ private:
     void refresh();
     void readLog(const QList<Ref> &refs, const QString &head, const QByteArray &seen, int generation);
     void finish(const QList<Commit> &commits, const QList<Ref> &refs, const QString &head);
+    QVariantMap describe(const Commit &commit) const;
     void readChanges();
     void watch();
     void setLoading(bool loading);

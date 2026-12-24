@@ -93,9 +93,24 @@ Rectangle {
             boundsBehavior: Flickable.StopAtBounds
             model: panel.commit.files || []
             ScrollBar.vertical: ScrollBar {}
+            // A header that grows does so upwards, out of view, as it does when
+            // the whole message arrives. At the top, the list stays at the top;
+            // someone further down keeps their place.
+            property real began: 0
+            onOriginYChanged: {
+                if (Math.abs(contentY - began) < 1)
+                    contentY = originY
+                began = originY
+            }
+            property string begun: ""
             Connections {
                 target: backend
-                function onSelectedChanged() { files.positionViewAtBeginning() }
+                function onDetailsChanged() {
+                    if (files.begun === backend.selected)
+                        return
+                    files.begun = backend.selected
+                    files.positionViewAtBeginning()
+                }
             }
 
             header: Item {

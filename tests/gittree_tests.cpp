@@ -925,6 +925,33 @@ private slots:
         git(folder, {"commit", "--allow-empty", "-m", "Newer"});
         QTRY_COMPARE(backend.commits()->count(), 62);
         QTRY_COMPARE(firstShown(), reading);
+
+        // A long message and many files open at the first line of the message...
+        for (int i = 0; i < 60; ++i)
+            QVERIFY(write(folder + QString("/file%1.txt").arg(i), "text\n"));
+        const QString large = commitFile(folder, "last.txt", "text\n", "Large\n\n" + QString("A line.\n").repeated(12));
+        QTRY_COMPARE(backend.commits()->count(), 63);
+        backend.select(large);
+        QTRY_VERIFY(backend.details().value("ready").toBool());
+        auto *files = item(window->contentItem(), "files");
+        auto scrolled = [&] { return files->property("contentY").toReal() - files->property("originY").toReal(); };
+        QTest::qWait(100);
+        QCOMPARE(scrolled(), 0.0);
+        auto *message = item(window->contentItem(), "message");
+        QVERIFY(message->height() > 150);
+        QVERIFY(message->mapToItem(files, QPointF(0, 0)).y() >= 0);
+
+        // ...and for someone further down, the files stay where they are on
+        // screen when a commit arrives, though this one loses its branch label.
+        files->setProperty("contentY", files->property("contentY").toReal() + 300);
+        QTest::qWait(50);
+        QCOMPARE(scrolled(), 300.0);
+        const qreal place = files->property("contentY").toReal();
+        git(folder, {"commit", "--allow-empty", "-m", "Newest"});
+        QTRY_COMPARE(backend.commits()->count(), 64);
+        QTest::qWait(100);
+        QVERIFY(backend.details().value("refs").toList().isEmpty());
+        QCOMPARE(files->property("contentY").toReal(), place);
     }
 };
 
